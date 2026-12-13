@@ -3,8 +3,8 @@
 Thanks for helping us improve the RFCP syllabus! The notes below explain how to bootstrap the tooling, run Docusaurus locally, and keep the docs consistent.
 
 ## 1. Install prerequisites
-- Node.js 20+ (needed for Docusaurus and Playwright)
-- Python 3.11+ (the repo bootstrap script creates a virtual environment for you)
+- Node.js 22.12.0+ (needed for Docusaurus and Playwright)
+- Python 3.14+ (the repo bootstrap script creates a virtual environment for you)
 - npm (ships with Node)
 
 ## 2. Project setup
@@ -37,4 +37,27 @@ To rebuild the syllabus PDF from the Robot Framework assets, run the Robot Frame
     ```
 The PDF and execution logs land inside `results/`.
 
-Following the steps above keeps your local environment consistent with CI and ensures contributions land cleanly. Happy writing!
+## 5. Reviewing Surge previews
+
+The **Build Surge preview** workflow checks non-draft PRs and pushes to `main`
+with Node.js 26.15.0 and Python 3.15. The build has read-only repository access
+and uploads the static site for five days. Fork contributors may need a
+maintainer to approve the build.
+
+The **Publish Surge preview** workflow runs from the default branch. For a PR,
+review the changes and the commit in the triggering build before approving the
+`preview` deployment. The publisher checks that the PR still points to that
+commit, publishes the site and comments with the preview URL. When GitHub omits
+the PR number from a build run, the publisher looks for a unique match targeting
+`main`. Treat preview pages as contributor-provided content. Pushes to `main`
+publish automatically.
+
+Maintainers should restrict the `preview` and `main-preview` environments to
+`main`, keep required reviewers on `preview`, and configure `SURGE_TOKEN` as
+an environment secret in each. Every six hours, cleanup uses the `main-preview`
+token to list sites and remove this repository's previews for closed PRs.
+That token needs access to those preview domains.
+
+Once the publisher is on the default branch, test with a fork PR. Approve the
+preview, check the URL in the PR comment, push a new commit and verify the
+updated site. Close the PR and confirm the next cleanup removes its preview.

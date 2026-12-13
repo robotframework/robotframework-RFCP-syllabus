@@ -13,15 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout release tag
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Verify matching versioned docs exist
         shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          RELEASE_TAG="${{ github.event.release.tag_name }}"
           # Strip a leading 'v' from the tag (e.g. v1.0.1 → 1.0.1)
           VERSION="${RELEASE_TAG#v}"
           DOCS_DIR="website/versioned_docs/version-${VERSION}"
@@ -37,11 +39,10 @@ jobs:
           echo "Found matching docs directory: ${DOCS_DIR}"
 
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: website/package-lock.json
+          node-version: '26.15.0'
+          package-manager-cache: false
 
       - name: Install dependencies
         working-directory: ./website
@@ -52,7 +53,7 @@ jobs:
         run: npm run build:production
 
       - name: Deploy to gh-pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
