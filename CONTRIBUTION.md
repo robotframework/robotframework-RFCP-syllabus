@@ -3,8 +3,8 @@
 Thanks for helping us improve the RFCP syllabus! The notes below explain how to bootstrap the tooling, run Docusaurus locally, and keep the docs consistent.
 
 ## 1. Install prerequisites
-- Node.js 20+ (needed for Docusaurus and Playwright)
-- Python 3.11+ (the repo bootstrap script creates a virtual environment for you)
+- Node.js 22.12.0+ (needed for Docusaurus and Playwright)
+- Python 3.14+ (the repo bootstrap script creates a virtual environment for you)
 - npm (ships with Node)
 
 ## 2. Project setup
